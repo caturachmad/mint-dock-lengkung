@@ -64,7 +64,3 @@ Tema ikon dan setelan panel lama dikembalikan. Paket, font, dan ikon yang terpas
 - Tidak mendukung Wayland.
 - Aplikasi dengan bilah judul sendiri (misalnya Electron) tetap memakai tombolnya.
 - Aplikasi yang tidak ada di daftar dock tidak muncul saat berjalan.
-
-## Kredit
-
-Tata letak terinspirasi dari tampilan desktop di channel YouTube Linux Fam. Skrip di repo ini ditulis sendiri dengan bantuan Claude, bukan salinan dari file mereka.
