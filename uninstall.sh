@@ -7,6 +7,7 @@ D="$HOME/.local/share/dock-lengkung"
 
 pkill -f "$C/" || true
 pkill -f "$D/dock.py" || true
+pkill -f "$D/tambahan.py" || true
 
 # kembalikan tema ikon dan panel
 if [[ -f "$C/setelan-lama.txt" ]] && command -v gsettings >/dev/null; then
@@ -22,7 +23,9 @@ rm -f -- "$HOME/.config/autostart/conky-kolom-tanggal.desktop" \
   "$HOME/.config/autostart/dock-lengkung.desktop" \
   "$HOME/.local/share/applications/atur-dock.desktop"
 rm -f -- "$C/tanggal.sh" "$C/tanggal.conf" "$C/cuaca.sh" "$C/info.conf" "$C/mulai.sh" "$C/setelan-lama.txt"
-rm -f -- "$D/dock.py" "$D/panel.py" "$D/aplikasi.txt" "$D/dock.log"
+rm -f -- "$HOME/.config/autostart/dock-tambahan.desktop"
+rm -f -- "$D/tambahan.py" "$D/tambahan.log" "$D/menu-posisi.txt"
+rm -f -- "$D/dock.py" "$D/panel.py" "$D/aplikasi.txt" "$D/dock.log" "$D/setelan.json" "$D/tombol.sh"
 rmdir -- "$C" "$D" 2>/dev/null || true
 bash scripts/tombol.sh --hapus
 echo "Selesai dilepas."

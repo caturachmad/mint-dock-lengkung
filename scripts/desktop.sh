@@ -6,7 +6,9 @@ set -euo pipefail
 DIR="$HOME/.config/conky/kolom-tanggal"
 AUTO="$HOME/.config/autostart"
 
-KOTA="${KOTA:-Purwakarta}"
+# kota yang sudah diatur lewat panel dipertahankan
+LAMA_KOTA=$(sed -n 's/^KOTA="\(.*\)"$/\1/p' "$DIR/cuaca.sh" 2>/dev/null || true)
+KOTA="${KOTA:-${LAMA_KOTA:-Purwakarta}}"
 [[ "$KOTA" =~ ^[A-Za-z\ .-]+$ ]] || { echo "Nama kota hanya boleh huruf, spasi, titik, strip." >&2; exit 1; }
 
 kurang=()
@@ -128,9 +130,20 @@ baris() {  # $1 = x di layar, $2 = warna, $3 = teks
 
 cat > "$DIR/mulai.sh" <<EOF
 #!/usr/bin/env bash
+# Menunggu desktop siap saat login, lalu memastikan kedua Conky benar-benar berjalan.
 pkill -f "conky -c $DIR/" || true
-conky -c "$DIR/tanggal.conf" -d >/dev/null 2>&1
-conky -c "$DIR/info.conf" -d >/dev/null 2>&1
+for i in \$(seq 1 30); do
+  pgrep -x cinnamon >/dev/null && [ -n "\${DISPLAY:-}" ] && xprop -root _NET_SUPPORTING_WM_CHECK >/dev/null 2>&1 && break
+  sleep 1
+done
+sleep 2
+for nama in tanggal info; do
+  for coba in 1 2 3 4 5; do
+    pgrep -f "conky -c $DIR/\$nama.conf" >/dev/null && break
+    conky -c "$DIR/\$nama.conf" -d >/dev/null 2>&1
+    sleep 2
+  done
+done
 EOF
 chmod +x "$DIR/mulai.sh"
 

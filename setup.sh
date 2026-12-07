@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pasang semua: desktop, dock, panel Atur Dock, tombol jendela.
+# Pasang semua: desktop, dock, panel Atur Tampilan, tombol jendela.
 #   bash setup.sh                     semua
 #   KOTA=Bandung bash setup.sh        ganti kota cuaca
 #   bash setup.sh --tanpa-tombol      tombol jendela tidak diubah
@@ -15,6 +15,7 @@ esac
 bash scripts/desktop.sh
 bash scripts/dock.sh
 bash scripts/panel.sh
+bash scripts/tambahan.sh
 if (( TOMBOL )); then bash scripts/tombol.sh; fi
 echo
 echo "Semua terpasang. Logout lalu login lagi."
