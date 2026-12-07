@@ -5,7 +5,12 @@ Tampilan desktop Linux Mint Cinnamon: dock melengkung, kolom tanggal, info siste
 ## Fitur
 
 - **Dock melengkung** di kiri: zoom saat disorot, animasi geser, sembunyi hanya saat jendela menyentuh ikon.
-- **Atur Dock**: jendela untuk menambah, menghapus, dan mengurutkan aplikasi.
+- **Menu klik kanan** di dock kiri: New Window, Minimize, Maximize, Close Others, Close All.
+- **Pop-up jendela**: arahkan kursor ke ikon aplikasi yang berjalan untuk melihat cuplikan, pindah, atau menutup jendelanya.
+- **Ikon sistem** di kanan: Wi-Fi, Bluetooth, suara, baterai, pengaturan, daya.
+- **Tombol menu** yang menempel di desktop dan bisa digeser.
+- **Atur Tampilan**: satu jendela untuk daftar aplikasi, animasi dock, ikon dock kanan, tombol menu, transparansi, tombol jendela, cuaca, dan panel bawah.
+- **Transparansi** pada menu desktop dan System Settings (tanpa blur).
 - **Kolom tanggal** melengkung dan **info sistem** (Conky), termasuk cuaca.
 - **Tombol jendela** bulat: kuning (minimize), hijau (maximize), merah (tutup), tetap di kanan.
 
@@ -18,7 +23,7 @@ Tampilan desktop Linux Mint Cinnamon: dock melengkung, kolom tanggal, info siste
 ## Setup
 
 ```bash
-git clone https://github.com/caturachmad/mint-dock-lengkung.git
+git clone https://github.com/USERNAME/mint-dock-lengkung.git
 cd mint-dock-lengkung
 bash setup.sh
 ```
@@ -47,7 +52,7 @@ Jangan jalankan dengan `sudo`. Setelah selesai, logout lalu login lagi.
 
 ## Pemakaian
 
-- Atur aplikasi: menu aplikasi, cari **Atur Dock**, lalu **Simpan & Terapkan**.
+- Ubah setelan: menu aplikasi, cari **Atur Tampilan**, lalu **Simpan & Terapkan**.
 - Dock tersembunyi: dorong mouse ke tepi kiri.
 - Tombol jendela belum berubah: tekan Alt+F2, ketik `r`, Enter.
 
@@ -63,7 +68,7 @@ Tema ikon dan setelan panel lama dikembalikan. Paket, font, dan ikon yang terpas
 
 - Tidak mendukung Wayland.
 - Aplikasi dengan bilah judul sendiri (misalnya Electron) tetap memakai tombolnya.
-- Aplikasi yang tidak ada di daftar dock tidak muncul saat berjalan.
+- Aplikasi di luar daftar muncul di ujung bawah dock kiri selama berjalan.
 
 ## Kredit
 
